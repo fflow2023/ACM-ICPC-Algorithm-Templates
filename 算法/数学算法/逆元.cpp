@@ -20,7 +20,7 @@ long long inverse1(long long a, long long n)   //费马小定理求逆元
 }
 
 void extgcd(long long a, long long b, long long& d, long long& x, long long& y) 
-{
+ { //扩展欧几里得算法，不需要mod为质数
 	if (!b) { d = a; x = 1; y = 0; }
 	else { extgcd(b, a % b, d, y, x); y -= x * (a / b); }
 }

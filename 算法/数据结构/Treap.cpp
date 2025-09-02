@@ -77,10 +77,10 @@ int kth(node* o, int k) {
 	else return kth(o->ch[1], k - o->ch[0]->s - 1);
 }
 // 返回在以o为根的子树中x的排名，没有x则返回x的后继的排名 
-int rank(node* o, int x) {
+int rank0(node* o, int x) {
 	if(o == nil) return 1;
-	if(x <= o->v) return rank(o->ch[0], x);
-	else return rank(o->ch[1], x) + o->ch[0]->s + 1;
+	if(x <= o->v) return rank0(o->ch[0], x);
+	else return rank0(o->ch[1], x) + o->ch[0]->s + 1;
 }
 // 返回在以o为根的子树中x的前驱的排名
 int rank1(node *o, int x)
@@ -116,7 +116,7 @@ int main() {
 	int A[] = {1, 2, 3, 3, 4, 4, 5};
 	for (unsigned i = 0; i < sizeof(A) / sizeof(*A); ++i)
 		insert(root, A[i]);
-	printf("%d\n", rank(root, 3));
+	printf("%d\n", rank0(root, 3));
 	printf("%d\n", rank1(root, 3));
 	printf("%d\n", rank2(root, 3));
 	return 0;

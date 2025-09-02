@@ -1,75 +1,43 @@
-#include <bits/stdc++.h>
-using namespace std;
-int n, m, s; //点数、边数、起点
-namespace simple_dijkstra { // O(n^2)
-	const int maxn = 1001;
-	int vis[maxn], d[maxn], w[maxn][maxn];
-	void dijkstra() {
-		memset(vis, 0, sizeof(vis));
-		memset(d, 0x3f, sizeof(d));
-		d[s] = 0;
-		for (int i = 1; i <= n; ++i) {
-			int x = -1;
-			for (int y = 1; y <= n; ++y) if (!vis[y])
-				if (x == -1 || d[y] < d[x])
-					x = y;
-			vis[x] = true;
-			for (int y = 1; y <= n; ++y)
-				d[y] = min(d[y], d[x] + w[x][y]);
-		}
-	}
-	void solve() {
-		scanf("%d %d %d", &n, &m, &s);
-		memset(w, 0x3f, sizeof(w));
-		for (int i = 0; i < m; ++i) {
-			int x, y, z;
-			scanf("%d %d %d", &x, &y, &z);
-			w[x][y] = min(w[x][y], z);
-		}
-		dijkstra();
-		for (int i = 1; i <= n; ++i)
-			printf("%d ", d[i] == 0x3f3f3f3f ? INT_MAX : d[i]);
-		printf("\n");
+//朴素DJ： O(n^2) 在稠密图上效率更高
+int f[N][N],n,m,dis[N];
+bool vis[N];
+
+void DJ(int s){
+	for(int i = 1;i <= n; ++i) dis[i] = INF,vis[i] = false;
+	dis[s] = 0;
+	for(int i = 1;i <= n; ++i) {
+		int t = -1;
+		for(int j = 1;j <= n; ++j) 
+			if(!vis[j] && (t == -1 || dis[j] < dis[t])) t = j;
+		if(t == -1) return;
+		vis[t] = true;
+		for(int j = 1;j <= n; ++j)
+			if(dis[j] > dis[t] + f[t][j])
+				dis[j] = dis[t] + f[t][j];
 	}
 }
-namespace fast_dijkstra {
-	const int maxn = 210000;
-	vector<pair<int, int>> G[maxn];
-	int d[maxn];
-	void dijkstra() {
-		using node = pair<int, int>;
-		priority_queue<node, vector<node>, greater<node>> Q;
-		memset(d, 0x3f, sizeof(d));
-		d[s] = 0;
-		Q.emplace(0, s);
-		while (!Q.empty()) {
-			auto [dist, x] = Q.top(); Q.pop();
-			if (dist != d[x])
-				continue;
-			for (auto [y, w] : G[x]) {
-				if (d[y] > d[x] + w) {
-					d[y] = d[x] + w;
-					Q.emplace(d[y], y);
-					//p[y] = x;
-				}
-			}
-		}
+
+//优先队列优化DJ O((n+m)logn)在稀疏图上效率更高 不适用于处理负权图
+const int N = 2e6+10;
+int dis[N],n,m;
+bool vis[N];
+vector<PII> E[N];
+
+void DJ(int s){
+	for(int i = 1;i <= n; ++i) dis[i] = INF,vis[i] = false;
+	priority_queue<PII,vector<PII>,greater<PII> > que; //小根堆
+	que.push({0,s});
+	dis[s] = 0;
+	while(!que.empty()){
+	    int t = que.top().second;
+	    que.pop();
+	    if(vis[t]) continue;
+	    vis[t] = true;
+	    for(int i = 0,l = E[t].size();i < l; ++i) {
+	        int j = E[t][i].first,w = E[t][i].second;
+	        if(dis[j] > dis[t] + w){
+	            dis[j] = dis[t] + w,que.push({dis[j],j});
+	        }
+	    }
 	}
-	void solve() {
-		scanf("%d %d %d", &n, &m, &s);
-		for (int i = 0; i < m; ++i) {
-			int x, y, z;
-			scanf("%d %d %d", &x, &y, &z);
-			G[x].emplace_back(y, z);
-		}
-		dijkstra();
-		for (int i = 1; i <= n; ++i)
-			printf("%d ", d[i] == 0x3f3f3f3f ? INT_MAX : d[i]);
-		printf("\n");
-	}
-}
-int main() {
-	//freopen("in.txt", "r", stdin);
-	fast_dijkstra::solve();
-	return 0;
 }

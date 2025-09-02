@@ -1,3 +1,4 @@
+// 超大规模数据 O(n^2\sqrt{m})
 #include <bits/stdc++.h>
 using namespace std;
 const int maxn = 2e5 + 5, maxedges = 4e6 + 5, inf = 0x3f3f3f3f;

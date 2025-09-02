@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 int n, m, s; //点数、边数、起点
+
+void Floyd(){//Floyd （多源最短路O n^3）
+int f[100][100]//初始化距离INF;
+	for(int k = 1;k <= n; ++k)
+        for(int i = 1;i <= n; ++i)
+            for(int j = 1;j <= n; ++j)
+                f[i][j] = min(f[i][j],f[i][k]+f[k][j]);
+}
 namespace BellmanFord { // O(nm)
 	const int maxn = 1001;
 	const int maxedges = 110000;

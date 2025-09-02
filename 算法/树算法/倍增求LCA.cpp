@@ -1,3 +1,4 @@
+//预处理O(nlogn) 单次查询O(logn)
 #include <bits/stdc++.h>
 using namespace std;
 const int maxn = 510000;
