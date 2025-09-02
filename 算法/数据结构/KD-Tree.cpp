@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <array>
+#include <bits/stdc++.h>
 #define sqr(x) ((long long)(x)*(x))
 using namespace std;
 const int maxn = 210000;

@@ -1,14 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <unordered_map>
-#include <map>
-#include <random>
-#include <vector>
-#include <climits>
-#include <ctime>
+#include <bits/stdc++.h>
 using namespace std;
 //key_t应当为整数类型，且实际值必须非负
 template<typename key_t, typename type> struct hash_table {

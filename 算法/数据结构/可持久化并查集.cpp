@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000;
 struct node {

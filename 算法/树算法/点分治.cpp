@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 #define dfs1(x, fa, d)
 #define dfs2(x, fa, d)
 using namespace std;

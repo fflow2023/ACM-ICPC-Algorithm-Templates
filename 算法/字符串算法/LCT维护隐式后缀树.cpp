@@ -1,4 +1,4 @@
-﻿/*
+/*
 在每次调用extend函数构建后缀自动机的时候，extend函数会logn次调用solve函数，
 这些次调用的[L, R]构成了连续区间[1, index]。solve函数的参数意思是对于以下标index结尾的字符串，
 长度区间从[L, R]的这些子串上一次出现的位置都是x（x == -1表示之前没有出现过）。
@@ -8,12 +8,7 @@
 当前以index结尾的询问应该以index - 1的询问为基础，通过solve函数更新产生。
 solve函数每次会对一个左端点区间的询问值进行更新，可以考虑用线段树维护。
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000; //maxn应当大于最大字符串长度的2倍
 int par[maxn], len[maxn], go[maxn][26]; 

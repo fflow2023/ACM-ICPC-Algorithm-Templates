@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 510000;
 const int maxlog = 20;

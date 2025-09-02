@@ -1,12 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <random>
-#include <vector>
-#include <ctime>
-#include <iterator>
+#include <bits/stdc++.h>
 using namespace std;
 const int inf = 1 << 30;
 static const int maxn = 210000; //maxn应当大于所有集合大小的总和

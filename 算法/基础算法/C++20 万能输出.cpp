@@ -1,13 +1,4 @@
-﻿#include <iostream>
-#include <tuple>
-#include <vector>
-#include <set>
-#include <map>
-#include <unordered_map>
-#include <unordered_set>
-#include <functional>
-#include <variant>
-#include <string>
+#include <bits/stdc++.h>
 template<class> inline constexpr bool always_false_v = false;
 auto output(auto&& param) {
     if constexpr (requires {std::cout << param; }) { //general

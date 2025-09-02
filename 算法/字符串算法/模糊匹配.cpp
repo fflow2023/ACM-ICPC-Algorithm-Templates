@@ -1,13 +1,8 @@
-﻿/*
+/*
 init(s) 用s作为主串来初始化
 query(t) 查询t在s中出现的次数（只要不同字符的个数不超过一个就算匹配）
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 410000;
 int n, sz, root[maxn];

@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <numeric>
-#include <algorithm>
-#include <random>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000, offset = 210000;
 const int inf = 1 << 30;

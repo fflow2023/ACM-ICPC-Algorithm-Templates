@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <bitset>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110;
 bitset<maxn> a[maxn];

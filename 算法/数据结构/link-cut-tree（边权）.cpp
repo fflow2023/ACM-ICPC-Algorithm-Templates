@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 400000;
 const int inf = 1 << 30;

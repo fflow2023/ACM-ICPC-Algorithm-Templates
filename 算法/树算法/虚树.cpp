@@ -1,13 +1,8 @@
-﻿/*
+/*
 ins函数会在每个结点i第一次入栈的时候，将E[i]清空。这样在最坏情况下空间复杂度可达O(nlogn)，
 可以改成在每次询问后用一个DFS清空E，这样也E就不会占用额外内存了。
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1110000;
 int dep[maxn], sz[maxn], pa[maxn], son[maxn], top[maxn], stk[maxn], dfn[maxn], clk, tp;

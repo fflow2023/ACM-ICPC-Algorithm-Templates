@@ -1,9 +1,4 @@
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 
 typedef long long ll;
@@ -43,7 +38,7 @@ void print(const bign &a){
 	for(int i = a.len - 1; i >= 1; i--)
 		printf("%0*d", num_digit, a.s[i]);
 }
-//比较的前提是整数没有前导0
+//姣旇緝鐨勫墠鎻愭槸鏁存暟娌℃湁鍓嶅0
 int compare (const bign &a, const bign &b){
 	if(a.len > b.len) return 1;
 	if(a.len < b.len) return -1;
@@ -63,7 +58,7 @@ inline bool operator== (const bign &a, const bign &b)
 {
 	return compare(a, b) == 0;
 }
-//加法和减法很容易写出，只需注意不要忽略前导0
+//鍔犳硶鍜屽噺娉曞緢瀹规槗鍐欏嚭锛屽彧闇�娉ㄦ剰涓嶈蹇界暐鍓嶅0
 bign operator+ (const bign &a, const bign &b){
 	bign c;
 	int i;
@@ -77,7 +72,7 @@ bign operator+ (const bign &a, const bign &b){
 	if(c.len == 0) c.len = 1;
 	return c;
 }
-//减法的前提是a > b
+//鍑忔硶鐨勫墠鎻愭槸a > b
 bign operator- (const bign &a, const bign &b){
 	bign c;
 	int i, j;

@@ -1,6 +1,4 @@
-﻿#include <iostream>
-#include <unordered_set>
-#include <string>
+#include <bits/stdc++.h>
 template<typename F, typename ...T> inline size_t hash_combine(const F& first, const T&... params) {
     if constexpr (sizeof...(params) == 0) {
         return std::hash<F>()(first);

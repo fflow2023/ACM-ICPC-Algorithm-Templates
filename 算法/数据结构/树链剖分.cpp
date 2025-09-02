@@ -1,13 +1,8 @@
-﻿/*
+/*
 1.	如果权值在边上的话，则先将权值压到深度大的点上，再建立线段树。
 2.	结点x的子树对应的DFS序区间为[id[x], id[x] + siz[x] - 1]。
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 #define lc t[p].lchild
 #define rc t[p].rchild
 using namespace std;

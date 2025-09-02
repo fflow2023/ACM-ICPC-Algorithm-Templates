@@ -1,6 +1,4 @@
-﻿#include <iostream>
-#include <chrono>
-#include <set>
+#include <bits/stdc++.h>
 struct Timer {
 	std::chrono::steady_clock::time_point start;
 	Timer() : start(std::chrono::steady_clock::now()) {}

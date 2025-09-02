@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <tuple>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 //若要修改一个点的点权，应当先将其splay到根，然后修改，最后还要调用pushup维护。

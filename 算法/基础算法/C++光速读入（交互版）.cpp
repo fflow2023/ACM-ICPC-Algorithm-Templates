@@ -1,9 +1,5 @@
-﻿// 每次读取/输出一行，适用于处理交互题。
-#include <array>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
+// 每次读取/输出一行，适用于处理交互题。
+#include <bits/stdc++.h>
 using namespace std;
 namespace io {
 constexpr int MAXBUFFER = 1024 * 1024 * 8;

@@ -1,11 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <random>
-#include <limits>
-#include <ctime>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1100000; //maxn应当大于data数组的大小
 namespace RadixSort_Int {

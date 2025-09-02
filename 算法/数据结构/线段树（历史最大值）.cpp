@@ -1,14 +1,10 @@
-﻿/*
+/*
 1. 标记(a, b)表示对区间中的所有值v执行：v = max(v + a, b)
 2. 将标记(c, d)合并到(a, b)上得到：(a + c, max(b + c, d))
 3. 标记(a, b)与(c, d)取最大得到：(max(a, c), max(b, d))
 4. 必须满足inf > 操作次数 * 单次修改的最大增加值
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 #define lc t[p].lchild
 #define rc t[p].rchild
 using namespace std;

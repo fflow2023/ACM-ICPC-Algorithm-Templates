@@ -1,16 +1,10 @@
-﻿/*
+/*
 HDU4085
 给定n个点，前k个点属于集合A，后k个点属于集合B。点之间通过m条带权边相连。
 要求选出权值和最小的边集使得A集合中的每个点都可以与B中的某个点进行配对（若a能走到b则可以考虑是使其配对）。
 解决方案：将集合A与集合B中的点作为关键点求出斯坦纳树，因为最后的结果可以是一个森林，所以我们在进行一次DP。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 const int inf = 0x3f3f3f3f; //inf + inf 必须小于 INT_MAX
 							//如果此处修改inf，那么也应当在init函数中修改dp数组的初始值。

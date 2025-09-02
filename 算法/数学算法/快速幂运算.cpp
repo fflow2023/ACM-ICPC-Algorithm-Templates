@@ -1,9 +1,4 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 100;
 const int mod = 1e9 + 7;
@@ -90,8 +85,8 @@ long long pow_sum(long long a, int m) //pow_sum(A, m) = sigma pow(A, i)
 	}
 	return ans;
 }
-//Í¨¹ıÔ¤´¦Àí£¬¿ÉÒÔÔÚO(1)µÄÊ±¼äÄÚÇó³öxµÄn´ÎÃİ
-struct Power_Int { //Ö¸ÊıÔÚint·¶Î§ÄÚ
+//é€šè¿‡é¢„å¤„ç†ï¼Œå¯ä»¥åœ¨O(1)çš„æ—¶é—´å†…æ±‚å‡ºxçš„næ¬¡å¹‚
+struct Power_Int { //æŒ‡æ•°åœ¨intèŒƒå›´å†…
 	static const int base = (1 << 16) - 1;
 	long long f[2][base + 1];
 	void init(int x) {
@@ -106,7 +101,7 @@ struct Power_Int { //Ö¸ÊıÔÚint·¶Î§ÄÚ
 		return f[0][n & base] * f[1][(n >> 16) & base] % mod;
 	}
 };
-struct Power_LLong { //Ö¸ÊıÔÚlong long·¶Î§ÄÚ
+struct Power_LLong { //æŒ‡æ•°åœ¨long longèŒƒå›´å†…
 	static const int base = (1 << 16) - 1;
 	long long f[4][base + 1];
 	void init(int x) {

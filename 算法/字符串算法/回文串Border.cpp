@@ -1,4 +1,4 @@
-﻿/*
+/*
 定义dif[x] = len[x] - len[fail[x]]，
 slink[x]为x后缀链接路径上第一个dif[x]≠dif[fail[x]]的祖先。
 */

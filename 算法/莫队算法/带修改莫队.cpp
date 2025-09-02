@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cmath>
-#include <algorithm>
-#include <vector>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000; // maxn > n + pow(n, 2.0 / 3.0)
 struct query {			//tp == 0对应查询操作：查询区间为[l, r]

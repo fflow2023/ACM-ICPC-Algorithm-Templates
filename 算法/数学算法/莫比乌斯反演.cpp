@@ -1,13 +1,9 @@
 /*
-Äª±ÈÎÚË¹º¯ÊıĞÔÖÊ£º
+è«æ¯”ä¹Œæ–¯å‡½æ•°æ€§è´¨ï¼š
 sigma mu(d) = [n == 1]
  d|n
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1000000;
 int vis[maxn], prime[maxn], mu[maxn], cnt;

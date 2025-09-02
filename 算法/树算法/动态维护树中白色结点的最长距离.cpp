@@ -1,16 +1,9 @@
-﻿/*
+/*
 P2056 [ZJOI2007]捉迷藏
 动态维护树中白色结点的最长距离。
 操作C翻转一个结点的颜色，操作G进行一次查询（树中白色结点的直径）。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <tuple>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 101000;
 template<typename T> class heap {

@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <bitset>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 void enumerate(int n, int k) {
 	//枚举[0, n)的所有的子集的子集

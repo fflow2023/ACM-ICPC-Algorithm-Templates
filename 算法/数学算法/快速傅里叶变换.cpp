@@ -1,11 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <complex>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1 << 22; //必须是2的幂
 const double pi = acos(-1);

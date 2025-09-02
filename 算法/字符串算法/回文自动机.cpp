@@ -1,4 +1,4 @@
-﻿/*
+/*
 1.	len[i]表示编号为i的节点对应的回文串的长度（一个节点表示一个回文串）。
 2.	fail[i]表示结点i失配以后跳转到的最长后缀回文串对应的结点。
 3.	par[i]表示结点i删除掉最外层的一个字符后得到的回文串对应的结点。
@@ -11,11 +11,7 @@
 8.	一般来说不需要对回文自动机进行dfs，因为循环for (int i = 2; i <= cur; ++i)就可以按照fail树的拓扑序
 	（也是par树的拓扑序）访问结点。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 const int sigma_size = 26;

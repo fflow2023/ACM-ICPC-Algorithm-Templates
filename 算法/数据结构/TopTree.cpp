@@ -1,4 +1,4 @@
-﻿/*
+/*
 K=0 表示子树修改，后面x,y，表示以x为根的子树的点权值改成y
 K=1 表示换根，后面x，表示把这棵树的根变成x
 K=2 表示链修改，后面x,y,z，表示把这棵树中x-y的路径上点权值改成z
@@ -12,13 +12,7 @@ K=9 表示换父亲，后面x,y，表示把x的父亲换成y，如果y在x子树
 K=10 表示链询问sum，后面x,y,z，表示表示把这棵树中x-y的路径上点的sum
 K=11 表示子树询问sum，后面x，表示以x为根的子树的点权sum
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <cassert>
-#include <climits>
+#include <bits/stdc++.h>
 using namespace std;
 //const int E_ALL = 0, E_CH = 1, E_RE = 2;
 //const int S_LCT = 0, S_AAA = 2;

@@ -1,15 +1,8 @@
-﻿/*
+/*
 用雅可比方法求出实对称矩阵的特征值和特征向量，注意必须是实对称矩阵。
 时间复杂度O(n^3)，大常数。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <array>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210;
 const double eps = 1e-8;

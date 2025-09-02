@@ -1,12 +1,8 @@
-﻿/*
+/*
 seq下标从1开始，表示欧拉序列。欧拉序列记录的是点的标号，一段欧拉序列中若一个点出现了两次则不予处理。
 树上的一条路径一定对应一段连续的欧拉序列（可能还要并上一个额外的点）。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000;
 const int maxlog = 25;

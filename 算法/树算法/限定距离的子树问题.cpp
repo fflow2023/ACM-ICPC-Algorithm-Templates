@@ -1,15 +1,9 @@
-﻿/*
+/*
 该算法用来求解有根树中结点v的子树中与v距离不超过d的所有结点的权值和（也可以求最值等），
 时间复杂度O(d)，若用倍增可以优化到O(logd)。
 调用init函数之前应当输入n（结点标号从1开始），以及用add_edge建图。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1010000;
 int n, q, w[maxn], head[maxn], nxt[maxn * 2], to[maxn * 2], id[maxn], l[maxn], r[maxn];

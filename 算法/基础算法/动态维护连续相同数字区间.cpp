@@ -1,12 +1,8 @@
-﻿/*
+/*
 动态维护由相同数字构成的区间，A是原始数组。将A中相同数字只保留最左侧，其余设为-1得到val数组。
 该算法动态维护val数组，时间复杂度O(1)。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000;
 int A[maxn], val[maxn], n;

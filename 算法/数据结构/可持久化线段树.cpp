@@ -1,14 +1,10 @@
-﻿/*
+/*
 可持久化线段树：区间取min
 每次update之后返回新版本的线段树的根结点。
 查询操作传入相应版本的线段树的根结点即可。
 因为要可持久化，所以必须标记永久化，不能pushdown。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 const int inf = 1 << 30;

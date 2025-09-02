@@ -1,10 +1,4 @@
-﻿#include <iostream>
-#include <tuple>
-#include <vector>
-#include <set>
-#include <map>
-#include <unordered_map>
-#include <unordered_set>
+#include <bits/stdc++.h>
 template<typename T> void print_element(const T& param);
 template<typename A, typename B> void print_element(const std::pair<A, B>& param);
 template<typename ...T> void print_element(const std::tuple<T...>& param);

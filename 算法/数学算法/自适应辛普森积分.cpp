@@ -1,7 +1,4 @@
-﻿#include<cmath>
-#include<cstdio>
-#include<cstring>
-#include<algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 double f(double x) { //任意一个自定义的函数
 	return x * x; 

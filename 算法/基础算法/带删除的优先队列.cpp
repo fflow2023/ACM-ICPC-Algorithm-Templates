@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <functional>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 template<typename T> class heap {
 private:

@@ -1,13 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <tuple>
-#include <set>
-#include <ctime>
-#include <random>
+#include <bits/stdc++.h>
 #define rank Rank
 using namespace std;
 const int maxn = 510000;

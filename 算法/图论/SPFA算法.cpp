@@ -1,11 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <climits>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 int n, m, s; //点数、边数、起点
 namespace BellmanFord { // O(nm)

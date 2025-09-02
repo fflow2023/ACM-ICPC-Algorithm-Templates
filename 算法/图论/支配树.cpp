@@ -1,4 +1,4 @@
-﻿/*
+/*
 在调用dominator_tree::add_edge之前要先调用init函数进行初始化，init的参数n表示支配树中有n的点，编号为1-n。
 idom[x]表示点x的最近支配点, idom[root] == 0。
 head保存为原图的链表。
@@ -13,11 +13,7 @@ tarjan(s)可以求出以s为起点的支配树。
 		ans[x] = F(ans[idom[x]], x);
 	}
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000;
 const int maxedges = 310000;

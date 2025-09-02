@@ -1,4 +1,4 @@
-﻿/*
+/*
 矩阵树定理与部分扩展：
 1.	给出一个无向无权图，设A为邻接矩阵, D为度数矩阵(D[i][i] = 结点i的度数,其他的无值)。
 	则基尔霍夫(Kirchhoff)矩阵即为: K = D - A，
@@ -10,11 +10,7 @@
 	若D[i][i] = 结点i的出边的权值和，此时求的就是内向树 (从外向根)，
 	既然是有向的，那么就需要指定根，求行列式的时候去掉哪一行就是那一个元素为根。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const long long mod = 1e9 + 7;
 const int maxn = 500;

@@ -1,15 +1,11 @@
-﻿/*
+/*
 用link-cut-tree维护子树信息：对于维护的信息，每个点要开两个属性，其中一个是在原树中的子树信息，
 另一个是在LCT中虚子树的信息。除了要在pushup中维护这些信息外，还要在access和link函数中维护。
 若要访问一个结点x的子树信息，应当先将其access到根，此时x->size表示x的子树中除去x外所有结点的信息（大小），
 与x自身的信息结合即可得到x的子树信息（x->size + 1即为子树大小）。
 若要访问整棵树的信息，可以考虑结合changeroot函数，并使用结点的sum信息。
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 400000;
 

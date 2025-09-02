@@ -1,15 +1,9 @@
-﻿/*
+/*
 left[i]表示第i块的左端点编号（块编号从1开始）
 right[i]表示第i块的右端点编号
 belong[i]表示下标i所在的块编号（下标从1开始）
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 void init() { //用O(1)的时间复杂度创建一个空的区间

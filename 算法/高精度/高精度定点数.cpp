@@ -1,6 +1,4 @@
-﻿#include <iostream>
-#include <cstdio>
-#include <array>
+#include <bits/stdc++.h>
 class fixed { // 高精度定点数
 private:
 	static constexpr int num_blocks = 40;

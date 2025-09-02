@@ -1,13 +1,9 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 char T[] = "aaababa", P[] = "aa";
 const int maxn = 10000;
 int nxt[maxn], extend[maxn];
-//×¢Òâ£º×Ö·û´®TÓë×Ö·û´®P±ØĞëÒÔ²»Í¬µÄÌØÊâ×Ö·û½áÎ²£¨¸ÃÌØÊâ×Ö·û²»ËãÔÚ×Ö·û´®ÄÚ£¬¹Ê²»ÄÜËãÈë×Ö·û´®µÄ³¤¶ÈÀï£©
+//æ³¨æ„ï¼šå­—ç¬¦ä¸²Tä¸å­—ç¬¦ä¸²På¿…é¡»ä»¥ä¸åŒçš„ç‰¹æ®Šå­—ç¬¦ç»“å°¾ï¼ˆè¯¥ç‰¹æ®Šå­—ç¬¦ä¸ç®—åœ¨å­—ç¬¦ä¸²å†…ï¼Œæ•…ä¸èƒ½ç®—å…¥å­—ç¬¦ä¸²çš„é•¿åº¦é‡Œï¼‰
 void getnext(char P[])
 {
 	int po = 1, m = strlen(P);
@@ -30,7 +26,7 @@ void exkmp(char T[], char P[])
 	int po = 0, n = strlen(T), m = strlen(P);
 	P[m] = 0; T[n] = 1;
 	extend[0] = mismatch(T, T + n, P).second - P;
-	getnext(P); //×¢Òâ£ºÈô×Ö·û´®P×îºóµÄÌØÊâ×Ö·û²»ÊÇ0£¬Ôò×Ö·û´®µÄ³¤¶È»á¼Ó1£¬next[0]»áÓëÊµ¼Ê²»·û¡£
+	getnext(P); //æ³¨æ„ï¼šè‹¥å­—ç¬¦ä¸²Pæœ€åçš„ç‰¹æ®Šå­—ç¬¦ä¸æ˜¯0ï¼Œåˆ™å­—ç¬¦ä¸²çš„é•¿åº¦ä¼šåŠ 1ï¼Œnext[0]ä¼šä¸å®é™…ä¸ç¬¦ã€‚
 	for (int i = 1; i < n; i++)
 	{
 		if (nxt[i - po] + i < extend[po] + po)

@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 2010000;
 int par[maxn], len[maxn], cur, root, last; //par[x]是后缀树上x的父结点

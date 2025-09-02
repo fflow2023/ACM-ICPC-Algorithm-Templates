@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cmath>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000; // maxn > n + sqrt(n)
 inline void del(int index) { //删除下标为index的元素

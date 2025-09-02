@@ -1,6 +1,4 @@
-﻿#include <ranges>
-#include <cassert>
-#include <cstdio>
+#include <bits/stdc++.h>
 template<typename T, int maxsize>
 class darray : public std::ranges::view_interface<darray<T, maxsize>> {
 private:

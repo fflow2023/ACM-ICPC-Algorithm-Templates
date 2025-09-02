@@ -1,4 +1,4 @@
-﻿/*
+/*
 len[i]表示编号为i的节点表示的回文串的长度（一个节点表示一个回文串）
 fail[i]表示结点i失配以后跳转到的最长后缀回文串对应的结点
 cnt[i]表示结点i对应的字符串出现的次数（建树时求出的不是完全的，最后calc()函数跑一遍以后才是正确的）
@@ -7,11 +7,7 @@ num[i]也表示结点i在fail树中的深度
 若要判断回文自动机中是否包含回文串P[0, m - 1]，则根据P的长度是奇数还是偶数来选择根结点（长度为偶数的回文串以0为根结点，长度为奇数的回文串以1为根结点），
 然后将字符串P[m / 2, m - 1]输入自动机，到达了结点node，自动机包含回文串P当且仅当len[node] == m。
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 300010; //maxn至少为字符串最大可能长度的两倍
 long long ans = 0; //统计当前的字符串中有多少个回文串（位置不同即不同）

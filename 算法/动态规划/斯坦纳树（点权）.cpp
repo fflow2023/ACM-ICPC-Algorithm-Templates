@@ -1,14 +1,8 @@
-﻿/*
+/*
 BZOJ2595
 输入一张带有点权的图，求将所有权值为0的结点连接起来所需要的最小费用（最小权值和）。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 const int inf = 0x3f3f3f3f; //inf + inf 必须小于 INT_MAX
 							//如果此处修改inf，那么也应当在init函数中修改dp数组的初始值。

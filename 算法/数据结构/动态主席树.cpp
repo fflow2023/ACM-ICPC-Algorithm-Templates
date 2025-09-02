@@ -1,18 +1,13 @@
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <utility>
+#include <bits/stdc++.h>
 #define lowbit(x) ((x) & (-x))
 using namespace std;
 const int inf = 1 << 30;
 struct Dynamic_ZXTree {
 	static const int maxn = 51000;
 	struct node {
-		int l, r, v; //×ó½Úµã±àºÅ ÓÒ½Úµã±àºÅ Öµ
+		int l, r, v; //å·¦èŠ‚ç‚¹ç¼–å· å³èŠ‚ç‚¹ç¼–å· å€¼
 	} T[maxn * 100]; //size(T) = maxn * logmaxn * logmaxn, size(data) = maxn + maxq
-	int n, sz, length, nx, ny, data[maxn * 3], seq[maxn], X[maxn], Y[maxn], C[maxn]; //nÊÇÖµÓòÏß¶ÎÊ÷µÄ³¤¶È
+	int n, sz, length, nx, ny, data[maxn * 3], seq[maxn], X[maxn], Y[maxn], C[maxn]; //næ˜¯å€¼åŸŸçº¿æ®µæ ‘çš„é•¿åº¦
 	void sum(int x, int y) {
 		nx = ny = 0;
 		for (int i = x; i > 0; i -= lowbit(i))
@@ -20,12 +15,12 @@ struct Dynamic_ZXTree {
 		for (int i = y; i > 0; i -= lowbit(i))
 			Y[ny++] = C[i];
 	}
-	void add(int x, int value, int v) { //ÄÚ²¿º¯Êı£¬²»ÒªÔÚÀàÍâ·ÃÎÊ£¡
+	void add(int x, int value, int v) { //å†…éƒ¨å‡½æ•°ï¼Œä¸è¦åœ¨ç±»å¤–è®¿é—®ï¼
 		int p = rank(value);
 		for (int i = x; i <= length; i += lowbit(i))
 			ins(C[i], 1, n, p, v);
 	}
-	void set(int x, int value) { //½«ĞòÁĞÖĞÏÂ±êÎªxµÄÎ»ÖÃµÄÊıĞŞ¸ÄÎªvalue
+	void set(int x, int value) { //å°†åºåˆ—ä¸­ä¸‹æ ‡ä¸ºxçš„ä½ç½®çš„æ•°ä¿®æ”¹ä¸ºvalue
 		add(x, seq[x], -1);
 		add(x, value, 1);
 		seq[x] = value;
@@ -42,15 +37,15 @@ struct Dynamic_ZXTree {
 		else ins(T[i].r, m + 1, r, p, v);
 	}
 	int rank(int v) {
-		//Èç¹û²»ĞèÒªÊı¾İÀëÉ¢»¯Ö±½Óreturn v¼´¿É£¬Í¬Ê±»¹Òª½«ËùÓĞµÄdata[v]¸ÄÎªv£¬´ËÊ±Ïß¶ÎÊ÷µÄÖµÓòÎª[1, n]¡£
+		//å¦‚æœä¸éœ€è¦æ•°æ®ç¦»æ•£åŒ–ç›´æ¥return vå³å¯ï¼ŒåŒæ—¶è¿˜è¦å°†æ‰€æœ‰çš„data[v]æ”¹ä¸ºvï¼Œæ­¤æ—¶çº¿æ®µæ ‘çš„å€¼åŸŸä¸º[1, n]ã€‚
 		return lower_bound(data + 1, data + n + 1, v) - data;
 	}
-	void init(int* A, int length, int* all, int size)	//ÊäÈëÊı×éAµÄÏÂ±ê´Ó1¿ªÊ¼£¬length±íÊ¾AµÄ³¤¶È
-	{													//Êı×éall¼ÇÂ¼ËùÓĞ¿ÉÄÜ³öÏÖµÄÖµ£¨°üÀ¨¿ÉÄÜĞŞ¸ÄÎªµÄÖµ£©£¬ÏÂ±ê´Ó1¿ªÊ¼£¬sizeÎªÊı×éallµÄ³¤¶È
+	void init(int* A, int length, int* all, int size)	//è¾“å…¥æ•°ç»„Açš„ä¸‹æ ‡ä»1å¼€å§‹ï¼Œlengthè¡¨ç¤ºAçš„é•¿åº¦
+	{													//æ•°ç»„allè®°å½•æ‰€æœ‰å¯èƒ½å‡ºç°çš„å€¼ï¼ˆåŒ…æ‹¬å¯èƒ½ä¿®æ”¹ä¸ºçš„å€¼ï¼‰ï¼Œä¸‹æ ‡ä»1å¼€å§‹ï¼Œsizeä¸ºæ•°ç»„allçš„é•¿åº¦
 		this->length = length;
 		copy(A + 1, A + length + 1, seq + 1);
-		copy(all + 1, all + size + 1, data + 1);	//data[i]´¢´æÔ­ĞòÁĞÖĞËùÓĞ¿ÉÄÜ³öÏÖµÄÖµ£¨°üÀ¨¿ÉÄÜĞŞ¸Ä³ÉµÄÖµ£©ÀëÉ¢»¯Ö®ºóµÚiĞ¡µÄÖµ
-		sort(data + 1, data + size + 1);			//Èç¹û²»ÓÃÀëÉ¢»¯£¬¸³Öµdata[i] = i
+		copy(all + 1, all + size + 1, data + 1);	//data[i]å‚¨å­˜åŸåºåˆ—ä¸­æ‰€æœ‰å¯èƒ½å‡ºç°çš„å€¼ï¼ˆåŒ…æ‹¬å¯èƒ½ä¿®æ”¹æˆçš„å€¼ï¼‰ç¦»æ•£åŒ–ä¹‹åç¬¬iå°çš„å€¼
+		sort(data + 1, data + size + 1);			//å¦‚æœä¸ç”¨ç¦»æ•£åŒ–ï¼Œèµ‹å€¼data[i] = i
 		n = unique(data + 1, data + size + 1) - data - 1;
 		for (int i = 1; i <= length; ++i)
 			add(i, rank(seq[i]), 1);
@@ -83,7 +78,7 @@ struct Dynamic_ZXTree {
 			tot -= T[X[i]].v;
 		return tot;
 	}
-	int kth(int x, int y, int k) { //²éÑ¯Ô­Êı×éÖĞÇø¼ä[x, y]ÖĞµÄµÚkĞ¡µÄÖµ£¬Èç¹ûk´óÓÚÇø¼ä³¤¶È»á·µ»ØÎŞĞ§Öµ£¡£¡£¡ 
+	int kth(int x, int y, int k) { //æŸ¥è¯¢åŸæ•°ç»„ä¸­åŒºé—´[x, y]ä¸­çš„ç¬¬kå°çš„å€¼ï¼Œå¦‚æœkå¤§äºåŒºé—´é•¿åº¦ä¼šè¿”å›æ— æ•ˆå€¼ï¼ï¼ï¼ 
 		int l = 1, r = n;
 		sum(x - 1, y);
 		while (l < r) {
@@ -95,7 +90,7 @@ struct Dynamic_ZXTree {
 		}
 		return data[r];
 	}
-	int ask(int x, int y, int v) { //²éÑ¯Ô­Êı×éÖĞÇø¼ä[x, y]ÖĞ±ÈvĞ¡µÄÖµµÄ¸öÊı 
+	int ask(int x, int y, int v) { //æŸ¥è¯¢åŸæ•°ç»„ä¸­åŒºé—´[x, y]ä¸­æ¯”vå°çš„å€¼çš„ä¸ªæ•° 
 		int l = 1, r = n, k = 0;
 		sum(x - 1, y);
 		int p = rank(v) - 1;
@@ -113,17 +108,17 @@ struct Dynamic_ZXTree {
 		k += value();
 		return k;
 	}
-	int pre(int x, int y, int v) { //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄÇ°Çı£¬ÕÒ²»µ½·µ»Ø-inf
+	int pre(int x, int y, int v) { //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„å‰é©±ï¼Œæ‰¾ä¸åˆ°è¿”å›-inf
 		int k = ask(x, y, v);
 		if (k == 0) return -inf;
 		return kth(x, y, k);
 	}
-	int next(int x, int y, int v) { //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄºó¼Ì£¬ÕÒ²»µ½·µ»Øinf
+	int next(int x, int y, int v) { //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„åç»§ï¼Œæ‰¾ä¸åˆ°è¿”å›inf
 		int k = ask(x, y, v + 1) + 1;
 		if (k > y - x + 1) return inf;
 		return kth(x, y, k);
 	}
-	int count(int x, int y, int v) { //·µ»ØÇø¼ä[x, y]ÖĞvµÄ¸öÊı
+	int count(int x, int y, int v) { //è¿”å›åŒºé—´[x, y]ä¸­vçš„ä¸ªæ•°
 		int l = 1, r = n;
 		sum(x - 1, y);
 		int p = rank(v);
@@ -138,7 +133,7 @@ struct Dynamic_ZXTree {
 		}
 		return value();
 	}
-	bool find(int x, int y, int v) {	//²éÑ¯Ô­Êı×éµÄÇø¼ä[x, y]ÖĞÊÇ·ñÓĞÔªËØv
+	bool find(int x, int y, int v) {	//æŸ¥è¯¢åŸæ•°ç»„çš„åŒºé—´[x, y]ä¸­æ˜¯å¦æœ‰å…ƒç´ v
 		return count(x, y, v) >= 1;
 	}
 }tree;

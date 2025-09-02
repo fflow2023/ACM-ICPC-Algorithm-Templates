@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <unordered_map>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 310000; //maxn至少为结点数 + 操作数的两倍
 namespace ett {

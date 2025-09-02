@@ -1,4 +1,4 @@
-﻿#include <cstdio>
+#include <bits/stdc++.h>
 using namespace std;
 inline int read_positive() { //读取一个正整数
 	int x = 0;

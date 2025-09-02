@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <bitset>
-#include <ctime>
+#include <bits/stdc++.h>
 using namespace std;
 namespace Closure { //求有向图的传递闭包
 	const int n = 4000; //对于n = 4000，可以在大约1s的时间内求解

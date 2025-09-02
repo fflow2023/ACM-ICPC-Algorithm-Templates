@@ -1,15 +1,10 @@
 /*
-¶¯Ì¬Çø¼äÑÕÉ«Êı£º
-	°ÑÖ÷Ï¯Ê÷µÚi¸öÎ»ÖÃµÄÈ¨ÖµÉèÎªÕâ¸öÊıÉÏÒ»´Î³öÏÖµÄÎ»ÖÃ£¬È»ºó²éÑ¯Çø¼ä[L, R]ÖĞµÄÑÕÉ«Êı×ª»¯Îª
-	²éÑ¯Çø¼ä[L, R]ÖĞ±ÈLĞ¡µÄÖµÓĞ¶àÉÙ¸ö¡££¨¿ÉÒÔÖ±½ÓÓÃaskº¯Êı²éÑ¯£©
-	¸ü¿ìµÄ·½·¨£ºÖ±½ÓÔÚÖ÷Ï¯Ê÷µÄµÚR¸ö°æ±¾ÖĞ²éÑ¯±ÈLĞ¡µÄÊıÓĞ¶àÉÙ¸ö£¬È»ºó¼õÈ¥(L - 1)¼´¿É¡£
+åŠ¨æ€åŒºé—´é¢œè‰²æ•°ï¼š
+	æŠŠä¸»å¸­æ ‘ç¬¬iä¸ªä½ç½®çš„æƒå€¼è®¾ä¸ºè¿™ä¸ªæ•°ä¸Šä¸€æ¬¡å‡ºç°çš„ä½ç½®ï¼Œç„¶åæŸ¥è¯¢åŒºé—´[L, R]ä¸­çš„é¢œè‰²æ•°è½¬åŒ–ä¸º
+	æŸ¥è¯¢åŒºé—´[L, R]ä¸­æ¯”Lå°çš„å€¼æœ‰å¤šå°‘ä¸ªã€‚ï¼ˆå¯ä»¥ç›´æ¥ç”¨askå‡½æ•°æŸ¥è¯¢ï¼‰
+	æ›´å¿«çš„æ–¹æ³•ï¼šç›´æ¥åœ¨ä¸»å¸­æ ‘çš„ç¬¬Rä¸ªç‰ˆæœ¬ä¸­æŸ¥è¯¢æ¯”Lå°çš„æ•°æœ‰å¤šå°‘ä¸ªï¼Œç„¶åå‡å»(L - 1)å³å¯ã€‚
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <utility>
+#include <bits/stdc++.h>
 using namespace std;
 const int inf = 1 << 30;
 struct ZXTree
@@ -17,34 +12,34 @@ struct ZXTree
 	static const int maxn = 100010;
 	struct node
 	{
-		int l, r, v; //×ó½Úµã±àºÅ ÓÒ½Úµã±àºÅ Öµ
+		int l, r, v; //å·¦èŠ‚ç‚¹ç¼–å· å³èŠ‚ç‚¹ç¼–å· å€¼
 	} T[maxn * 25];
-	int n, sz, root[maxn], data[maxn]; //nÊÇÖµÓòÏß¶ÎÊ÷µÄ³¤¶È
-	void ins(int &i, int l, int r, int p) //ÔÚÇø¼ä[l, r]ÖĞ²åÈëp 
+	int n, sz, root[maxn], data[maxn]; //næ˜¯å€¼åŸŸçº¿æ®µæ ‘çš„é•¿åº¦
+	void ins(int &i, int l, int r, int p) //åœ¨åŒºé—´[l, r]ä¸­æ’å…¥p 
 	{
 		int m = (l + r) / 2;
 		T[++sz] = T[i]; i = sz;
-		T[i].v++; //µİÔöµ±Ç°Çø¼äÄÚÖµµÄ¸öÊı 
+		T[i].v++; //é€’å¢å½“å‰åŒºé—´å†…å€¼çš„ä¸ªæ•° 
 		if (l == r) return;
 		if (p <= m) ins(T[i].l, l, m, p);
 		else ins(T[i].r, m + 1, r, p);
 	}
 	int rank(int v)
 	{
-		//Èç¹û²»ĞèÒªÊı¾İÀëÉ¢»¯Ö±½Óreturn v¼´¿É£¬Í¬Ê±»¹Òª½«ËùÓĞµÄdata[v]¸ÄÎªv£¬´ËÊ±Ö÷Ï¯Ê÷µÄÖµÓòÎª[1, n]¡£
+		//å¦‚æœä¸éœ€è¦æ•°æ®ç¦»æ•£åŒ–ç›´æ¥return vå³å¯ï¼ŒåŒæ—¶è¿˜è¦å°†æ‰€æœ‰çš„data[v]æ”¹ä¸ºvï¼Œæ­¤æ—¶ä¸»å¸­æ ‘çš„å€¼åŸŸä¸º[1, n]ã€‚
 		return lower_bound(data + 1, data + n + 1, v) - data;
 	}
-	void init(int *A, int length) //ÊäÈëÊı×éAµÄÏÂ±ê´Ó1¿ªÊ¼£¬length±íÊ¾AµÄ³¤¶È
+	void init(int *A, int length) //è¾“å…¥æ•°ç»„Açš„ä¸‹æ ‡ä»1å¼€å§‹ï¼Œlengthè¡¨ç¤ºAçš„é•¿åº¦
 	{
 		root[0] = sz = 0;
 		copy(A + 1, A + length + 1, data + 1);
-		sort(data + 1, data + length + 1); //Èç¹ûÃ»ÓĞÀëÉ¢»¯ĞèÒª¶Ôn½øĞĞ¸³ÖµÀ´Ö¸Ã÷Ö÷Ï¯Ê÷µÄÖµÓò¡£
-		this->n = unique(data + 1, data + length + 1) - data - 1; //¶ÔdataÊı×é½øĞĞÅÅĞòÈ¥ÖØ
-		for (int i = 1; i <= length; ++i) //ÒÀ´Î°ÑÔ­Êı×éÖĞÃ¿¸öÎ»ÖÃµÄÅÅÃû²åÈëµ½¿É³Ö¾Ã»¯Ïß¶ÎÊ÷ÖĞ
-			ins(root[i] = root[i - 1], 1, n, rank(A[i])); //²åÈërank[i]£¬Èç¹ûÃ»ÓĞ¶ÔAÊı×é½øĞĞÀëÉ¢»¯£¬´Ë´¦Ö±½Ó²åÈëA[i]¼´¿É¡£ 
-														  //root[i]±íÊ¾ÓÃA[1]µ½A[i]µÄËùÓĞÖµ¹¹½¨µÄÈ¨ÖµÏß¶ÎÊ÷¡£
+		sort(data + 1, data + length + 1); //å¦‚æœæ²¡æœ‰ç¦»æ•£åŒ–éœ€è¦å¯¹nè¿›è¡Œèµ‹å€¼æ¥æŒ‡æ˜ä¸»å¸­æ ‘çš„å€¼åŸŸã€‚
+		this->n = unique(data + 1, data + length + 1) - data - 1; //å¯¹dataæ•°ç»„è¿›è¡Œæ’åºå»é‡
+		for (int i = 1; i <= length; ++i) //ä¾æ¬¡æŠŠåŸæ•°ç»„ä¸­æ¯ä¸ªä½ç½®çš„æ’åæ’å…¥åˆ°å¯æŒä¹…åŒ–çº¿æ®µæ ‘ä¸­
+			ins(root[i] = root[i - 1], 1, n, rank(A[i])); //æ’å…¥rank[i]ï¼Œå¦‚æœæ²¡æœ‰å¯¹Aæ•°ç»„è¿›è¡Œç¦»æ•£åŒ–ï¼Œæ­¤å¤„ç›´æ¥æ’å…¥A[i]å³å¯ã€‚ 
+														  //root[i]è¡¨ç¤ºç”¨A[1]åˆ°A[i]çš„æ‰€æœ‰å€¼æ„å»ºçš„æƒå€¼çº¿æ®µæ ‘ã€‚
 	}
-	int kth(int x, int y, int k)  //²éÑ¯Ô­Êı×éÖĞÇø¼ä[x, y]ÖĞµÄµÚkĞ¡µÄÖµ£¬Èç¹ûk´óÓÚÇø¼ä³¤¶È»á·µ»ØÎŞĞ§Öµ£¡£¡£¡ 
+	int kth(int x, int y, int k)  //æŸ¥è¯¢åŸæ•°ç»„ä¸­åŒºé—´[x, y]ä¸­çš„ç¬¬kå°çš„å€¼ï¼Œå¦‚æœkå¤§äºåŒºé—´é•¿åº¦ä¼šè¿”å›æ— æ•ˆå€¼ï¼ï¼ï¼ 
 	{
 		int l = 1, r = n;
 		x = root[x - 1], y = root[y];
@@ -58,7 +53,7 @@ struct ZXTree
 		}
 		return data[r];
 	}
-	int ask(int x, int y, int v) //²éÑ¯Ô­Êı×éÖĞÇø¼ä[x, y]ÖĞ±ÈvĞ¡µÄÖµµÄ¸öÊı 
+	int ask(int x, int y, int v) //æŸ¥è¯¢åŸæ•°ç»„ä¸­åŒºé—´[x, y]ä¸­æ¯”vå°çš„å€¼çš„ä¸ªæ•° 
 	{
 		int l = 1, r = n, k = 0;
 		x = root[x - 1], y = root[y];
@@ -80,18 +75,18 @@ struct ZXTree
 		int m = (l + r) / 2, v = T[y].v - T[x].v;
 		if (l == r) return v > 0 ? data[r] : -inf;
 		int t = T[T[y].r].v - T[T[x].r].v;
-		if (p <= m || t == 0) return pre(T[x].l, T[y].l, l, m, p); //Èç¹ûpÔÚÖĞµãµÄ×ó²à»òÕßÓÒ×ÓÊ÷Îª¿Õ£¬ÔòÖ±½ÓÔÚ×ó×ÓÊ÷²éÕÒ 
+		if (p <= m || t == 0) return pre(T[x].l, T[y].l, l, m, p); //å¦‚æœpåœ¨ä¸­ç‚¹çš„å·¦ä¾§æˆ–è€…å³å­æ ‘ä¸ºç©ºï¼Œåˆ™ç›´æ¥åœ¨å·¦å­æ ‘æŸ¥æ‰¾ 
 		int k = pre(T[x].r, T[y].r, m + 1, r, p);
 		if (k != -inf) return k;
 		return pre(T[x].l, T[y].l, l, m, p);
 	}
-	int pre(int x, int y, int v) //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄÇ°Çı£¬ÕÒ²»µ½·µ»Ø-inf
+	int pre(int x, int y, int v) //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„å‰é©±ï¼Œæ‰¾ä¸åˆ°è¿”å›-inf
 	{
 		int p = rank(v) - 1;
 		if (p <= 0) return -inf;
 		return pre(root[x - 1], root[y], 1, n, p);
 	}
-	int pre2(int x, int y, int v) //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄÇ°Çı£¬ÕÒ²»µ½·µ»Ø-inf
+	int pre2(int x, int y, int v) //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„å‰é©±ï¼Œæ‰¾ä¸åˆ°è¿”å›-inf
 	{
 		int k = ask(x, y, v);
 		if (k == 0) return -inf;
@@ -107,19 +102,19 @@ struct ZXTree
 		if (k != inf) return k;
 		return next(T[x].r, T[y].r, m + 1, r, p);
 	}
-	int next(int x, int y, int v) //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄºó¼Ì£¬ÕÒ²»µ½·µ»Øinf
+	int next(int x, int y, int v) //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„åç»§ï¼Œæ‰¾ä¸åˆ°è¿”å›inf
 	{
 		int p = rank(v + 1);
 		if (p > n) return inf;
 		return next(root[x - 1], root[y], 1, n, p);
 	}
-	int next2(int x, int y, int v) //ÔÚÇø¼ä[x, y]ÖĞ²éÑ¯vµÄºó¼Ì£¬ÕÒ²»µ½·µ»Øinf
+	int next2(int x, int y, int v) //åœ¨åŒºé—´[x, y]ä¸­æŸ¥è¯¢vçš„åç»§ï¼Œæ‰¾ä¸åˆ°è¿”å›inf
 	{
 		int k = ask(x, y, v + 1) + 1;
 		if (k > y - x + 1) return inf;
 		return kth(x, y, k);
 	}
-	int count(int x, int y, int v)	//·µ»ØÇø¼ä[x, y]ÖĞvµÄ¸öÊı
+	int count(int x, int y, int v)	//è¿”å›åŒºé—´[x, y]ä¸­vçš„ä¸ªæ•°
 	{
 		int l = 1, r = n;
 		x = root[x - 1], y = root[y];
@@ -136,7 +131,7 @@ struct ZXTree
 		}
 		return T[y].v - T[x].v;
 	}
-	bool find(int x, int y, int v)	//²éÑ¯Ô­Êı×éµÄÇø¼ä[x, y]ÖĞÊÇ·ñÓĞÔªËØv
+	bool find(int x, int y, int v)	//æŸ¥è¯¢åŸæ•°ç»„çš„åŒºé—´[x, y]ä¸­æ˜¯å¦æœ‰å…ƒç´ v
 	{
 		return count(x, y, v) >= 1;
 	}

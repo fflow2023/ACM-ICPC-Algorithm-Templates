@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 //Lyndon分解将一个字符串分解为若干个连续的子串S1, S2, ..., Sn，并且满足
 //S1 >= S2 >= ... >= Sn，并且所有这些子串都满足最小后缀是其本身。

@@ -1,13 +1,9 @@
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 const int inf = 1 << 30;
 int head[maxn * 2], nxt[maxn * 2], to[maxn * 2];
-int vis[maxn], pa[maxn], pos, sz, cur; //pa[x]±íÊ¾ÔÚµã·ÖÊ÷ÉÏ½áµãxµÄ¸¸Ç×
+int vis[maxn], pa[maxn], pos, sz, cur; //pa[x]è¡¨ç¤ºåœ¨ç‚¹åˆ†æ ‘ä¸Šç»“ç‚¹xçš„çˆ¶äº²
 int value[maxn], root[maxn], root2[maxn];
 int dep[maxn], Size[maxn], father[maxn], son[maxn], top[maxn];
 void DFS1(int u, int fa, int d) {
@@ -50,8 +46,8 @@ struct TreeSet {
 	struct node {
 		int l, r, v;
 	} T[maxn * 150];
-	int left, right, sz; //¿ÕµÄÏß¶ÎÊ÷±êºÅÎª0
-	void init(int L, int R) { //ËùÓĞÏß¶ÎÊ÷¶ÔÓ¦Çø¼ä¶¼Îª[L, R]
+	int left, right, sz; //ç©ºçš„çº¿æ®µæ ‘æ ‡å·ä¸º0
+	void init(int L, int R) { //æ‰€æœ‰çº¿æ®µæ ‘å¯¹åº”åŒºé—´éƒ½ä¸º[L, R]
 		left = L;
 		right = R;
 		sz = 1;
@@ -60,7 +56,7 @@ struct TreeSet {
 		T[sz].l = T[sz].r = T[sz].v = 0;
 		return sz++;
 	}
-	void insert(int x, int pos, int value) { //±àºÅÎªxµÄÏß¶ÎÊ÷µÄposÎ»ÖÃÉÏµÄÖµ¼ÓÉÏvalue
+	void insert(int x, int pos, int value) { //ç¼–å·ä¸ºxçš„çº¿æ®µæ ‘çš„posä½ç½®ä¸Šçš„å€¼åŠ ä¸Švalue
 		int L = left, R = right;
 		while (L < R) {
 			int M = (L + R) >> 1;
@@ -80,7 +76,7 @@ struct TreeSet {
 		}
 		T[x].v += value;
 	}
-	int sum(int x, int pos) { //ÔÚ±àºÅÎªxµÄÏß¶ÎÊ÷ÉÏ¼ÆËãposÎ»ÖÃµÄÇ°×ººÍ
+	int sum(int x, int pos) { //åœ¨ç¼–å·ä¸ºxçš„çº¿æ®µæ ‘ä¸Šè®¡ç®—posä½ç½®çš„å‰ç¼€å’Œ
 		int L = left, R = right, res = 0;
 		while (x && L < R) {
 			int M = (L + R) >> 1, t = T[T[x].l].v;
@@ -103,7 +99,7 @@ void insert(int u, int v) {
 	head[u] = cur;
 	to[cur] = v;
 }
-int dfs0(int u, int fa) { //Çó³öÒÔuÎª¸ùµÄ×ÓÊ÷µÄ´óĞ¡ 
+int dfs0(int u, int fa) { //æ±‚å‡ºä»¥uä¸ºæ ¹çš„å­æ ‘çš„å¤§å° 
 	int tot = 1;
 	for (int i = head[u]; i; i = nxt[i]) {
 		int v = to[i];
@@ -112,7 +108,7 @@ int dfs0(int u, int fa) { //Çó³öÒÔuÎª¸ùµÄ×ÓÊ÷µÄ´óĞ¡
 	}
 	return tot;
 }
-int dfs1(int u, int fa, int cnt) { //Çó³öÒÔuÎª¸ùµÄ×ÓÊ÷µÄÖØĞÄ 
+int dfs1(int u, int fa, int cnt) { //æ±‚å‡ºä»¥uä¸ºæ ¹çš„å­æ ‘çš„é‡å¿ƒ 
 	int tot = 1, num = 0;
 	for (int i = head[u]; i; i = nxt[i]) {
 		int v = to[i];
@@ -147,11 +143,11 @@ void dfs3(int u, int fa, int host) {
 		}
 	}
 }
-void build(int u, int cnt, int pre = 0) { //µİ¹é´¦Àí×ÓÊ÷u£¬cntÎª×ÓÊ÷uÖĞµÄ½áµã×ÜÊı
+void build(int u, int cnt, int pre = 0) { //é€’å½’å¤„ç†å­æ ‘uï¼Œcntä¸ºå­æ ‘uä¸­çš„ç»“ç‚¹æ€»æ•°
 	sz = inf;
-	dfs1(u, -1, cnt); //Çó³öÒÔuÎª¸ùµÄ×ÓÊ÷µÄÖØĞÄroot£¬×÷ÎªĞÂµÄ¸ù½áµã
+	dfs1(u, -1, cnt); //æ±‚å‡ºä»¥uä¸ºæ ¹çš„å­æ ‘çš„é‡å¿ƒrootï¼Œä½œä¸ºæ–°çš„æ ¹ç»“ç‚¹
 	int root = pos;
-	vis[root] = 1; //±ê¼Çroot½áµã²»ÄÜÔÙ±»·ÃÎÊ
+	vis[root] = 1; //æ ‡è®°rootç»“ç‚¹ä¸èƒ½å†è¢«è®¿é—®
 	pa[root] = pre;
 	dfs2(root, -1, root);
 	if (pre) dfs3(root, -1, root);

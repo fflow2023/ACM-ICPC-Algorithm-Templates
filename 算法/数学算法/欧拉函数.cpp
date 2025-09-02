@@ -1,9 +1,5 @@
-﻿//phi(n) 表示小于n且与n互素的整数个数
-#include <cstdio>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <cstring>
+//phi(n) 表示小于n且与n互素的整数个数
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1000000;
 int vis[maxn], prime[maxn], phi[maxn], cnt;

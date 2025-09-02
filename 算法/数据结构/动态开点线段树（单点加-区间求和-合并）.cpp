@@ -1,9 +1,4 @@
-#include <cstdio>
-#include <cstring>
-#include <numeric>
-#include <iostream>
-#include <algorithm>
-#include <random>
+#include <bits/stdc++.h>
 using namespace std;
 const int inf = 1 << 30;
 const int maxn = 110000;
@@ -11,8 +6,8 @@ struct TreeSet {
 	struct node {
 		int l, r, v;
 	} T[maxn * 25];
-	int left, right, sz; //¿ÕµÄÏß¶ÎÊ÷±êºÅÎª0
-	void init(int L, int R) { //ËùÓĞÏß¶ÎÊ÷¶ÔÓ¦Çø¼ä¶¼Îª[L, R]
+	int left, right, sz; //ç©ºçš„çº¿æ®µæ ‘æ ‡å·ä¸º0
+	void init(int L, int R) { //æ‰€æœ‰çº¿æ®µæ ‘å¯¹åº”åŒºé—´éƒ½ä¸º[L, R]
 		left = L;
 		right = R;
 		sz = 1;
@@ -21,7 +16,7 @@ struct TreeSet {
 		T[sz].l = T[sz].r = T[sz].v = 0;
 		return sz++;
 	}
-	void insert(int x, int pos, int value) { //±àºÅÎªxµÄÏß¶ÎÊ÷µÄposÎ»ÖÃÉÏµÄÖµ¼ÓÉÏvalue
+	void insert(int x, int pos, int value) { //ç¼–å·ä¸ºxçš„çº¿æ®µæ ‘çš„posä½ç½®ä¸Šçš„å€¼åŠ ä¸Švalue
 		int L = left, R = right;
 		while (L < R) {
 			int M = (L + R) >> 1;
@@ -41,7 +36,7 @@ struct TreeSet {
 		}
 		T[x].v += value;
 	}
-	int sum(int x, int pos) { //ÔÚ±àºÅÎªxµÄÏß¶ÎÊ÷ÉÏ¼ÆËãposÎ»ÖÃµÄÇ°×ººÍ
+	int sum(int x, int pos) { //åœ¨ç¼–å·ä¸ºxçš„çº¿æ®µæ ‘ä¸Šè®¡ç®—posä½ç½®çš„å‰ç¼€å’Œ
 		int L = left, R = right, res = 0;
 		while (x && L < R) {
 			int M = (L + R) >> 1, t = T[T[x].l].v;
@@ -53,8 +48,8 @@ struct TreeSet {
 		res += T[x].v;
 		return res;
 	}
-	int merge(int x, int y, int l, int r) {	//½«¼¯ºÏxÓë¼¯ºÏyºÏ²¢³ÉÒ»¸öĞÂµÄ¼¯ºÏºó·µ»Ø
-		if (!x) return y;					//ºÏ²¢Ö®ºóx¡¢y¾ù»áÊ§Ğ§
+	int merge(int x, int y, int l, int r) {	//å°†é›†åˆxä¸é›†åˆyåˆå¹¶æˆä¸€ä¸ªæ–°çš„é›†åˆåè¿”å›
+		if (!x) return y;					//åˆå¹¶ä¹‹åxã€yå‡ä¼šå¤±æ•ˆ
 		if (!y) return x;
 		if (l == r) 
 			T[x].v += T[y].v;

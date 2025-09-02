@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <random>
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1100;
 const int inf = 1 << 30;

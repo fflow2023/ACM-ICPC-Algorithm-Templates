@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <cassert>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 555;
 namespace inverse_double {

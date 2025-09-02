@@ -1,11 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <climits>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 template<typename T, int maxsize> struct ModifiablePriorityQueue { // 大根堆
 	int data[maxsize * 2];

@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 #define lc t[p].lchild
 #define rc t[p].rchild
 template<typename T, int begin, int end, int factor = 30>

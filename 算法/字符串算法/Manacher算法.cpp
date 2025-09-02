@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 1.1e7 * 2 + 100; //maxn应当大于 原字符串长度的两倍加二
 char s[maxn];

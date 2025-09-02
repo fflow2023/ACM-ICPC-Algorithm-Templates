@@ -1,35 +1,30 @@
 /*
-Í¨¹ıinsert½«×Ö·û´®²åÈëTrieÖ®ºó²»ÒªÍü¼Çµ÷ÓÃgetfail½¨Á¢AC×Ô¶¯»ú£¡
-¶ÔÓÚAC×Ô¶¯»úÖĞµÄ×´Ì¬u£¬²»ÄÜ½ö½öÍ¨¹ıval[u] != 0À´ÅĞ¶ÏuÊÇ·ñÄÜÆ¥ÅäÊäÈë×Ö·û´®£¬»¹Òª½áºÏlast¡£
-¶ÔÓÚAC×Ô¶¯»úÖĞµÄ×´Ì¬u£¬Æä²»ÄÜÆ¥ÅäÈÎºÎÒ»¸ö×Ö·û´®µÄÌõ¼şÎªval[u] == 0 && last[u] == 0¡£
+é€šè¿‡insertå°†å­—ç¬¦ä¸²æ’å…¥Trieä¹‹åä¸è¦å¿˜è®°è°ƒç”¨getfailå»ºç«‹ACè‡ªåŠ¨æœºï¼
+å¯¹äºACè‡ªåŠ¨æœºä¸­çš„çŠ¶æ€uï¼Œä¸èƒ½ä»…ä»…é€šè¿‡val[u] != 0æ¥åˆ¤æ–­uæ˜¯å¦èƒ½åŒ¹é…è¾“å…¥å­—ç¬¦ä¸²ï¼Œè¿˜è¦ç»“åˆlastã€‚
+å¯¹äºACè‡ªåŠ¨æœºä¸­çš„çŠ¶æ€uï¼Œå…¶ä¸èƒ½åŒ¹é…ä»»ä½•ä¸€ä¸ªå­—ç¬¦ä¸²çš„æ¡ä»¶ä¸ºval[u] == 0 && last[u] == 0ã€‚
 */
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm> 
-#include <queue>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxnode = 100000;
 const int sigma_size = 26;
 struct trie
 {
 	int ch[maxnode][sigma_size];
-	int f[maxnode];		// failº¯Êı
-	int val[maxnode];	// Ã¿¸ö×Ö·û´®µÄ½áÎ²½áµã¶¼ÓĞÒ»¸ö·Ç0µÄval
-	int last[maxnode]; // Êä³öÁ´±íµÄÏÂÒ»¸ö½áµã
+	int f[maxnode];		// failå‡½æ•°
+	int val[maxnode];	// æ¯ä¸ªå­—ç¬¦ä¸²çš„ç»“å°¾ç»“ç‚¹éƒ½æœ‰ä¸€ä¸ªé0çš„val
+	int last[maxnode]; // è¾“å‡ºé“¾è¡¨çš„ä¸‹ä¸€ä¸ªç»“ç‚¹
 	int sz;
 	void init()
 	{
 		sz = 1;
 		memset(ch[0], 0, sizeof(ch[0]));
 	}
-	// ×Ö·ûcµÄ±àºÅ
+	// å­—ç¬¦cçš„ç¼–å·
 	int idx(char c)
 	{
 		return c - 'a';
 	}
-	// ²åÈë×Ö·û´®¡£v±ØĞë·Ç0
+	// æ’å…¥å­—ç¬¦ä¸²ã€‚vå¿…é¡»é0
 	void insert(const char *s, int v)
 	{
 		int u = 0, n = strlen(s);
@@ -46,18 +41,18 @@ struct trie
 		}
 		val[u] = v;
 	}
-	// ¼ÆËãfailº¯Êı
+	// è®¡ç®—failå‡½æ•°
 	void getfail()
 	{
 		queue<int> Q;
 		f[0] = 0;
-		// ³õÊ¼»¯¶ÓÁĞ
+		// åˆå§‹åŒ–é˜Ÿåˆ—
 		for (int c = 0; c < sigma_size; c++)
 		{
 			int u = ch[0][c];
 			if (u) { f[u] = 0; Q.push(u); last[u] = 0; }
 		}
-		// °´BFSË³Ğò¼ÆËãfail
+		// æŒ‰BFSé¡ºåºè®¡ç®—fail
 		while (!Q.empty())
 		{
 			int r = Q.front(); Q.pop();
@@ -77,26 +72,26 @@ struct trie
 			}
 		}
 	}
-	// ÔÚTÖĞÕÒÄ£°å
+	// åœ¨Tä¸­æ‰¾æ¨¡æ¿
 	void find(const char *T)
 	{
 		int n = strlen(T);
-		int j = 0; // µ±Ç°½áµã±àºÅ£¬³õÊ¼Îª¸ù½áµã
+		int j = 0; // å½“å‰ç»“ç‚¹ç¼–å·ï¼Œåˆå§‹ä¸ºæ ¹ç»“ç‚¹
 		for (int i = 0; i < n; i++)
 		{
-			// ÎÄ±¾´®µ±Ç°Ö¸Õë
+			// æ–‡æœ¬ä¸²å½“å‰æŒ‡é’ˆ
 			int c = idx(T[i]);
 			j = ch[j][c];
 			if (val[j]) print(j);
-			else if (last[j]) print(last[j]); // ÕÒµ½ÁË£¡
+			else if (last[j]) print(last[j]); // æ‰¾åˆ°äº†ï¼
 		}
 	}
-	// µİ¹é´òÓ¡ÒÔ½áµãj½áÎ²µÄËùÓĞ×Ö·û´®
+	// é€’å½’æ‰“å°ä»¥ç»“ç‚¹jç»“å°¾çš„æ‰€æœ‰å­—ç¬¦ä¸²
 	void print(int j)
 	{
 		if (j)
 		{
-			//¶Ô²éÕÒµ½µÄ±àºÅÎªval[j]µÄ×Ö·û´®½øĞĞ²Ù×÷
+			//å¯¹æŸ¥æ‰¾åˆ°çš„ç¼–å·ä¸ºval[j]çš„å­—ç¬¦ä¸²è¿›è¡Œæ“ä½œ
 			printf("%d\n", val[j]);
 			print(last[j]);
 		}

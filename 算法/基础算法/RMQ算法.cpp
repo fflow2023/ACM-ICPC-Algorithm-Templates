@@ -1,9 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <string>
-#include <algorithm>
-#include <iostream>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000, maxlog = 20;
 int d[maxn][maxlog], lg[maxn], A[maxn];

@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <cmath>
-#include <numeric>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110;
 const long double pi = acos(-1.0L);

@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <tuple>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 210000; //maxn应当大于最大字符串长度的2倍
 int par[maxn], len[maxn], go[maxn][26];

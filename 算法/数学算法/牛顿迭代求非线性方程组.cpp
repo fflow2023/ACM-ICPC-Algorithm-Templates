@@ -1,11 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <functional>
-#include <array>
+#include <bits/stdc++.h>
 #include "gauss.h"
 using namespace std;
 //const int maxn = 111;

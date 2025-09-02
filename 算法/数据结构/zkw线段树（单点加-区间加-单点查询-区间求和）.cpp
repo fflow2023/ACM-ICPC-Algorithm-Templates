@@ -1,11 +1,4 @@
-#include <cstdio>
-#include <cstring>
-#include <numeric>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <ctime>
-#include <random>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 long long A[maxn];
@@ -21,11 +14,11 @@ struct {
 		for (int i = m - 1; i; --i)
 			sum[i] = sum[i << 1] + sum[i << 1 | 1];
 	}
-	void update(int pos, int v) { //µ¥µã¼Óv
+	void update(int pos, int v) { //å•ç‚¹åŠ v
 		for (int x = pos + m; x > 1; x >>= 1)
 			sum[x] += v;
 	}
-	void update(int s, int t, int v) { //Çø¼ä¼Óv
+	void update(int s, int t, int v) { //åŒºé—´åŠ v
 		long long lc = 0, rc = 0, len = 1;
 		for (s += m - 1, t += m + 1; s ^ t ^ 1; s >>= 1, t >>= 1, len <<= 1) {
 			if (~s & 1)
@@ -37,13 +30,13 @@ struct {
 		for (lc += rc; s; s >>= 1)
 			sum[s >> 1] += v * lc;
 	}
-	long long query(int pos) { //µ¥µã²éÑ¯
+	long long query(int pos) { //å•ç‚¹æŸ¥è¯¢
 		long long ans = sum[pos + m];
 		for (int x = pos + m; x; x >>= 1) 
 			ans += add[x];
 		return ans;
 	}
-	long long query(int s, int t) { //¼ÆËãÇø¼äºÍ
+	long long query(int s, int t) { //è®¡ç®—åŒºé—´å’Œ
 		long long ans = 0, lc = 0, rc = 0, len = 1;
 		for (s += m - 1, t += m + 1; s ^ t ^ 1; s >>= 1, t >>= 1, len <<= 1) {
 			if (s & 1 ^ 1)

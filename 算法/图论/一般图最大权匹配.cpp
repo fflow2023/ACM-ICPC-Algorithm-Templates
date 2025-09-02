@@ -1,10 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
 #define dist(e) (lab[e.u] + lab[e.v] - g[e.u][e.v].w * 2)
 using namespace std;
 const int maxn = 1023, inf = 1e9;

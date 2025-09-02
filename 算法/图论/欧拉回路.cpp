@@ -1,18 +1,11 @@
-﻿/*
+/*
 1. 无向图有欧拉路径的充要条件是：图联通且至多有两个奇点。
    若不存在奇点，则有欧拉回路。
 2. 有向图有欧拉路径的充要条件是：至多有两个点的入度不等于出度，
    且必须是一个点的出度比入度大1（起点），一个点的入度比出度大1（终点），
    且忽略边的方向后图必须连通。
 */
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <map>
-#include <set>
+#include <bits/stdc++.h>
 using namespace std;
 const int maxn = 110000;
 int t, n, m;

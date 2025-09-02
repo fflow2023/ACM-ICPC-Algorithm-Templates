@@ -1,8 +1,4 @@
-﻿#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 const int mod = 1e9 + 7;
 int a[2100], c[2100], tmp[2100], tmpa[2100], res[2100], k;

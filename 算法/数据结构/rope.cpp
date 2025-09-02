@@ -2,20 +2,19 @@
 // #include <ext/rope>
 // using namespace __gnu_cxx;
 rope<int> r;
-1. r.push_back(a) Íùºó²åÈëa
-   r.pop_back() É¾³ı×îºóÒ»¸öÔªËØ
-2. r.insert(idx, a) ÔÚÏÂ±êidx´¦²åÈëa
-   r.insert(idx, rope) ÔÚÏÂ±êidx´¦²åÈërope¶ÔÏó£¬Ê±¼ä¸´ÔÓ¶ÈO(log(n))
-3. r.erase(idx, length) É¾³ı´Óidx¿ªÊ¼µÄlength¸ö×Ö·û
-4. r.replace(idx, a) ½«ÏÂ±êidxµÄÎ»ÖÃÉèÎªa
-5. r.substr(pos, length) ·µ»Ø´Ópos¿ªÊ¼³¤¶ÈÎªlengthµÄ×Ó´®£¬Ê±¼ä¸´ÔÓ¶ÈO(log(n))£¬
-   ĞŞ¸Äsubstr·µ»ØµÄrope²»»á¸Ä±äÔ­rope¡£
-6. Ö§³Ö»ù±¾µÄ×Ö·û´®ÔËËã±ÈÈç==¡¢+=¡¢<£¬Æ´½ÓµÄÊ±¼ä¸´ÔÓ¶ÈÎªO(log(n))
-7. ropeµÄ¿½±´ÊÇO(1)µÄ£¬ĞŞ¸ÄÊÇO(log(n))µÄ¡£
-8. ×¢Òâr[i]·µ»ØÖµÊÇ×óÖµ£¬²»ÄÜĞŞ¸Ä¡£ĞŞ¸ÄĞèµ÷ÓÃreplaceº¯Êı¡£
+1. r.push_back(a) å¾€åæ’å…¥a
+   r.pop_back() åˆ é™¤æœ€åä¸€ä¸ªå…ƒç´ 
+2. r.insert(idx, a) åœ¨ä¸‹æ ‡idxå¤„æ’å…¥a
+   r.insert(idx, rope) åœ¨ä¸‹æ ‡idxå¤„æ’å…¥ropeå¯¹è±¡ï¼Œæ—¶é—´å¤æ‚åº¦O(log(n))
+3. r.erase(idx, length) åˆ é™¤ä»idxå¼€å§‹çš„lengthä¸ªå­—ç¬¦
+4. r.replace(idx, a) å°†ä¸‹æ ‡idxçš„ä½ç½®è®¾ä¸ºa
+5. r.substr(pos, length) è¿”å›ä»poså¼€å§‹é•¿åº¦ä¸ºlengthçš„å­ä¸²ï¼Œæ—¶é—´å¤æ‚åº¦O(log(n))ï¼Œ
+   ä¿®æ”¹substrè¿”å›çš„ropeä¸ä¼šæ”¹å˜åŸropeã€‚
+6. æ”¯æŒåŸºæœ¬çš„å­—ç¬¦ä¸²è¿ç®—æ¯”å¦‚==ã€+=ã€<ï¼Œæ‹¼æ¥çš„æ—¶é—´å¤æ‚åº¦ä¸ºO(log(n))
+7. ropeçš„æ‹·è´æ˜¯O(1)çš„ï¼Œä¿®æ”¹æ˜¯O(log(n))çš„ã€‚
+8. æ³¨æ„r[i]è¿”å›å€¼æ˜¯å·¦å€¼ï¼Œä¸èƒ½ä¿®æ”¹ã€‚ä¿®æ”¹éœ€è°ƒç”¨replaceå‡½æ•°ã€‚
 */
 #include <bits/stdc++.h>
-#include <ext/rope>
 using namespace __gnu_cxx;
 const int maxn = 110000;
 rope<int> version[maxn];

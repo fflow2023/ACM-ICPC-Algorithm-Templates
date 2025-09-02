@@ -1,11 +1,7 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
 struct node {
-	node *ch[2]; // ×óÓÒ×ÓÊ÷
+	node *ch[2]; // Ã—Ã³Ã“Ã’Ã—Ã“ÃŠÃ·
 	int height, value;
 	node() : height(0), value(0), ch() {}
 	void maintain() {

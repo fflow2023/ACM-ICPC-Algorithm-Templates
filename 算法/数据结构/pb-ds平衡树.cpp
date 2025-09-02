@@ -3,17 +3,15 @@
 // #include <ext/pb_ds/tree_policy.hpp>
 // using namespace __gnu_pbds;
 tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update> t;
-1. µÚ¶ş¸öÄ£°å²ÎÊıÎªÖµÓòµÄÀàĞÍ£¬Èç¹ûÖ»ÒªÊµÏÖsetµÄ¹¦ÄÜ£¬ÔòÓÃnull_type¼´¿É
-2. »ù±¾²Ù×÷Óëstd::map/std::set¼æÈİ
-3. t.erase(val) ´ÓÆ½ºâÊ÷ÖĞÉ¾³ıÖµÎªvalµÄ½áµã
-4. t.order_of_key(val) ·µ»ØÆ½ºâÊ÷ÖĞ±ÈvalĞ¡µÄÊıÓĞ¶àÉÙ¸ö
-5. t.find_by_order(k) ·µ»ØÅÅÃûÎªkµÄÎ»ÖÃµÄµü´úÆ÷£¨ÅÅÃû´Ó0¿ªÊ¼£©
-6. ²»Ö§³Ö¶àÖØÖµ£¬Èç¹ûĞèÒª¶àÖØÖµ£¬¿ÉÒÔÔÙ¿ªÒ»¸öunordered_mapÀ´¼ÇÂ¼Öµ³öÏÖµÄ´ÎÊı¡£
-   ½«val<<32ºó¼ÓÉÏ³öÏÖµÄ´ÎÊıºó²åÈëtree£¬×¢Òâ´ËÊ±Ó¦¸ÃÎªlong longÀàĞÍ¡£
+1. ç¬¬äºŒä¸ªæ¨¡æ¿å‚æ•°ä¸ºå€¼åŸŸçš„ç±»å‹ï¼Œå¦‚æœåªè¦å®ç°setçš„åŠŸèƒ½ï¼Œåˆ™ç”¨null_typeå³å¯
+2. åŸºæœ¬æ“ä½œä¸std::map/std::setå…¼å®¹
+3. t.erase(val) ä»å¹³è¡¡æ ‘ä¸­åˆ é™¤å€¼ä¸ºvalçš„ç»“ç‚¹
+4. t.order_of_key(val) è¿”å›å¹³è¡¡æ ‘ä¸­æ¯”valå°çš„æ•°æœ‰å¤šå°‘ä¸ª
+5. t.find_by_order(k) è¿”å›æ’åä¸ºkçš„ä½ç½®çš„è¿­ä»£å™¨ï¼ˆæ’åä»0å¼€å§‹ï¼‰
+6. ä¸æ”¯æŒå¤šé‡å€¼ï¼Œå¦‚æœéœ€è¦å¤šé‡å€¼ï¼Œå¯ä»¥å†å¼€ä¸€ä¸ªunordered_mapæ¥è®°å½•å€¼å‡ºç°çš„æ¬¡æ•°ã€‚
+   å°†val<<32ååŠ ä¸Šå‡ºç°çš„æ¬¡æ•°åæ’å…¥treeï¼Œæ³¨æ„æ­¤æ—¶åº”è¯¥ä¸ºlong longç±»å‹ã€‚
 */
-#include <cstdio>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
+#include <bits/stdc++.h>
 using namespace __gnu_pbds;
 using namespace std;
 const int maxn = 110000;
