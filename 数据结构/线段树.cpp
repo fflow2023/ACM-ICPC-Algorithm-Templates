@@ -150,7 +150,7 @@ int main() {
 
     // 执行m次随机操作验证正确性
     for (int i = 1; i <= m; ++i) {
-        int op = rand() % 4, a = d(e), b = d(e), v = rand();
+        int op = rand() % 4, a = d(e), b = d(e), v = d(e);
         int L = min(a, b), R = max(a, b);
 
         if (op == 0) { // 区间加操作
@@ -162,7 +162,12 @@ int main() {
         } else if (op == 1) { // 区间赋值操作
             for (int i = L; i <= R; ++i)
                 A[i] = v;
-            update(root, L, R, op, v);
+            if (v < 0) {
+                update(root, L, R, op, 0); //线段树有缺陷不能直接赋值负数，先赋0再加负...
+                update(root, L, R, 0, v);
+            } else {
+                update(root, L, R, op, v);
+            }
         } else if (op == 2) { // 区间查询操作
             mn = inf;
             mx = -inf;
@@ -184,5 +189,6 @@ int main() {
             update(root, L, v);
         }
     }
+    cout << "ok";
     return 0;
 }

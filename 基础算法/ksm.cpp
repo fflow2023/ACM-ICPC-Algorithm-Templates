@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 #define endl '\n'
 #define int long long
-const int MOD = 1e9 + 7;
+const int MOD = 998244353;
 using namespace std;
 
 const int MAX = 1000000 + 10; // 1e6 + 10
@@ -14,6 +14,7 @@ bool isPrime(int num) {
     }
     return true;
 }
+
 long long pow_mod(long long a, long long b) {
     long long res = 1;
     while (b > 0) {
@@ -24,6 +25,7 @@ long long pow_mod(long long a, long long b) {
     }
     return res;
 }
+
 int mod_inverse(int x) { return pow_mod(x, MOD - 2); } //费马小定理计算模逆元
 void precompute() {
     fact[0] = 1;
